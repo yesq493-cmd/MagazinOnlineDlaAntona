@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TechStore - Гаджеты по низким ценам</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.5s;
+        }
+
+        .store-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .slogan {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        /* Стили для МВД уведомления */
+        .mvd-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .police-lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #0000ff, #ff0000);
+            opacity: 0.3;
+            animation: policeFlash 0.2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes policeFlash {
+            0% { opacity: 0.1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 0.1; }
+        }
+
+        .mvd-logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 0 0 10px #00f, 0 0 20px #00f;
+        }
+
+        .alert-text {
+            font-size: 24px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .warning-symbol {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .details {
+            background: #1a202c;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #e53e3e;
+        }
+
+        .block-reason {
+            color: #e53e3e;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .contact {
+            font-size: 16px;
+            color: #a0aec0;
+            margin-top: 30px;
+        }
+
+        .vibration-effect {
+            animation: vibrate 0.1s infinite;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(0, -2px); }
+            75% { transform: translate(2px, 2px); }
+            100% { transform: translate(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фейковый магазин -->
+    <div class="store-container" id="store">
+        <div class="logo">🚀 TechStore</div>
+        <div class="slogan">Гаджеты будущего уже сегодня!</div>
+        
+        <p style="margin-bottom: 20px; line-height: 1.6;">
+            Добро пожаловать в самый инновационный магазин электроники! 
+            У нас вы найдете последние новинки по самым выгодным ценам.
+        </p>
+        
+        <p style="color: #48bb78; font-weight: bold; margin: 20px 0;">
+            🎉 СКИДКА 50% ТОЛЬКО СЕГОДНЯ!
+        </p>
+
+        <button class="btn" onclick="showMVDAlert()">
+            📱 ПОСМОТРЕТЬ ТОВАРЫ
+        </button>
+
+        <div style="margin-top: 30px; font-size: 12px; color: #a0aec0;">
+            🔒 Безопасные платежи • 🚚 Быстрая доставка • 📞 Поддержка 24/7
+        </div>
+    </div>
+
+    <!-- Уведомление МВД -->
+    <div class="mvd-alert" id="mvdAlert">
+        <div class="police-lights"></div>
+        
+        <div class="mvd-logo">МВД РОССИИ</div>
+        
+        <div class="warning-symbol">🚨</div>
+        
+        <div class="alert-text">
+            УВАЖАЕМЫЙ ПОЛЬЗОВАТЕЛЬ!<br>
+            ВАШЕ УСТРОЙСТВО ЗАБЛОКИРОВАНО
+        </div>
+
+        <div class="details">
+            <div class="block-reason">
+                ПРИЧИНА БЛОКИРОВКИ:
+            </div>
+            <div style="margin-top: 10px;">
+                • Попытка доступа к запрещенному контенту<br>
+                • Нарушение ст. 272 УК РФ "Неправомерный доступ к информации"<br>
+                • Обход систем безопасности
+            </div>
+        </div>
+
+        <div class="alert-text">
+            🔒 ДЛЯ РАЗБЛОКИРОВКИ НЕОБХОДИМО:<br>
+            ОПЛАТИТЬ ШТРАФ В РАЗМЕРЕ 5 000 ₽
+        </div>
+
+        <div class="contact">
+            📞 Техническая поддержка: 8-800-XXX-XX-XX<br>
+            ⏰ Время работы: круглосуточно
+        </div>
+
+        <div style="margin-top: 20px; font-size: 12px; color: #718096;">
+            Не пытайтесь перезагрузить устройство - это может привести к потере данных!
+        </div>
+    </div>
+
+    <audio id="siren" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-police-siren-1001.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        function showMVDAlert() {
+            // Скрываем магазин
+            document.getElementById('store').style.display = 'none';
+            
+            // Показываем уведомление МВД
+            document.getElementById('mvdAlert').style.display = 'flex';
+            
+            // Меняем фон body
+            document.body.style.background = '#000';
+            
+            // Запускаем сирену
+            const siren = document.getElementById('siren');
+            siren.volume = 1.0;
+            siren.play().catch(e => console.log('Автовоспроизведение заблокировано'));
+            
+            // Добавляем вибрацию (если доступно)
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200, 100, 200, 100, 500]);
+            }
+            
+            // Эффект вибрации для всего экрана
+            document.getElementById('mvdAlert').classList.add('vibration-effect');
+            
+            // Запрет выхода
+            window.onbeforeunload = function(e) {
+                e.preventDefault();
+                e.returnValue = '';
+                return 'Ваше устройство заблокировано МВД! Не закрывайте страницу!';
+            };
+            
+            // Пытаемся включить полноэкранный режим
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+        }
+
+        // Дополнительные эффекты при движении мыши
+        document.addEventListener('mousemove', function(e) {
+            if (document.getElementById('mvdAlert').style.display === 'flex') {
+                // Случайные вспышки при движении мыши
+                if (Math.random() > 0.7) {
+                    document.body.style.background = Math.random() > 0.5 ? '#000' : '#1a202c';
+                }
+            }
+        });
+
+        // Периодическая вибрация
+        setInterval(() => {
+            if (document.getElementById('mvdAlert').style.display === 'flex' && navigator.vibrate) {
+                navigator.vibrate(500);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
